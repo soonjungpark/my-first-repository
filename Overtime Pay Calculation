@@ -1,0 +1,14 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공무원 초과근무수당 계산기</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span>公</span><div><b>공직 실무 도구</b><small>PUBLIC SERVICE TOOLKIT</small></div></div><div class="safe">입력값은 저장되지 않습니다</div></header>
+<main><section class="hero"><div><p class="tag">2026 기준 · 국가·지방공무원 공통 산식</p><h1>초과근무수당<br><em>간편 계산기</em></h1><p class="lead">시간외근무수당의 시간당 단가, 실적분, 정액분을 한 번에 계산합니다.</p></div><div class="law"><b>기본 산식</b><strong>기준호봉 봉급액 × 적용률 ÷ 209 × 150%</strong><small>최종 지급은 소속기관 급여담당자의 확인이 필요합니다.</small></div></section>
+<section class="panel"><div class="step"><span>01</span><div><b>단가 산정 방식</b><small>기관에서 안내받은 단가가 있으면 직접 입력이 가장 정확합니다.</small></div></div>
+<div class="switch"><button data-mode="direct" class="active">공식 시간당 단가 입력</button><button data-mode="formula">기준호봉 봉급액으로 계산</button></div>
+<div id="direct" class="form one"><label>시간당 지급단가 (원)<input id="unit" inputmode="numeric" placeholder="예: 12,345"></label></div>
+<div id="formula" class="form hidden"><label>기준호봉 봉급액 (원)<input id="salary" inputmode="numeric" placeholder="예: 3,000,000"></label><label>봉급 적용률<select id="rate"><option value=".6">60% — 8급(상당) 이하 등</option><option value=".55">55% — 일반 적용</option></select></label></div>
+<hr><div class="step"><span>02</span><div><b>인정시간 입력</b><small>근무명령 및 승인된 시간을 입력하세요.</small></div></div>
+<div class="form"><label>실적 인정시간<input id="hours" type="number" min="0" step=".1" placeholder="예: 22.5"></label><label>정액분 대상 출근일수<input id="days" type="number" min="0" max="31" value="15"><small>15일 이상이면 정액분 10시간 전액</small></label></div>
+<label class="check"><input id="fixed" type="checkbox" checked><span><b>정액분 포함</b><small>일반대상자 중 지급요건 충족 시 적용</small></span></label>
+<div id="warning" class="warning hidden"></div>
+<div class="result"><div class="resultTop"><span>예상 지급액</span><strong id="total">0원</strong></div><div class="rows"><p><span>적용 시간당 단가</span><b id="outUnit">0원</b></p><p><span>실적분 <i id="outHours"></i></span><b id="actual">0원</b></p><p><span>정액분 <i id="outFixedHours"></i></span><b id="fixedPay">0원</b></p></div><button id="copy">계산 결과 복사</button></div>
+<aside><b>확인해 주세요</b><ul><li>정액분은 월 15일 이상 정상근무 시 10시간 전액, 15일 미만이면 근무일수에 비례하도록 계산했습니다.</li><li>일반 대상자는 원칙적으로 1일 4시간·월 57시간 한도가 적용되며, 현업·재난 대응 등은 예외가 있을 수 있습니다.</li><li>관리업무수당 지급 대상 등은 시간외근무수당 대상에서 제외될 수 있습니다.</li><li>기관별 단가표, 근무명령·승인시간, 제외시간 및 원 단위 처리기준을 반드시 확인하세요.</li></ul></aside></section>
+</main><footer><b>공무원 초과근무수당 계산기</b><span>업무 참고용 · 2026년 8월 31일 확인 기준</span></footer><script src="script.js"></script></body></html>
